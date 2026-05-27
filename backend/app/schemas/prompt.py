@@ -14,6 +14,13 @@ class PromptUpdate(BaseModel):
     content: Optional[str] = None
     version: Optional[str] = None
 
+class PromptSuggestion(BaseModel):
+    prompt_id: str
+    prompt_name: str
+    domain: str
+    confidence: float
+    reason: str
+
 class PromptOut(BaseModel):
     id: str
     name: str
