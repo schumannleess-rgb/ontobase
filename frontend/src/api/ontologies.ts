@@ -1,5 +1,5 @@
 import { apiClient } from './client'
-import type { OntologyListItem, OntologyDetail, Entity, LogicRule, Action, UploadedFile, Prompt, ModelConfig } from '@/types/ontology'
+import type { OntologyListItem, OntologyDetail, Entity, LogicRule, Action, UploadedFile, Prompt, ModelConfig, PromptSuggestion } from '@/types/ontology'
 
 export const ontologyApi = {
   list: (params?: { name?: string; page?: number; page_size?: number }) =>
@@ -42,6 +42,8 @@ export const ontologyApi = {
     apiClient.post<{ task_id: string }>(`/ontologies/${oid}/execute`, body),
   getExtractionStatus: (oid: string, task_id: string) =>
     apiClient.get(`/ontologies/${oid}/execute/status?task_id=${task_id}`),
+  suggestPrompt: (oid: string) =>
+    apiClient.post<PromptSuggestion>(`/ontologies/${oid}/suggest-prompt`),
 
   // Export
   exportUrl: (oid: string, format: string) => `/api/v1/ontologies/${oid}/export?format=${format}`,

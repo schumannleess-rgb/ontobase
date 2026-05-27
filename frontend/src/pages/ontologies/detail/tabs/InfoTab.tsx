@@ -1,9 +1,9 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { useMutation, useQueryClient, useQuery } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
 import { ontologyApi, promptApi, modelApi } from '@/api/ontologies'
-import { CheckCircle, XCircle, Loader2, ChevronRight, AlertTriangle, AlertCircle, Info } from 'lucide-react'
-import type { OntologyDetail } from '@/types/ontology'
+import { CheckCircle, XCircle, Loader2, ChevronRight, AlertTriangle, AlertCircle, Info, Sparkles } from 'lucide-react'
+import type { OntologyDetail, PromptSuggestion } from '@/types/ontology'
 import { loadRuleStates, getActiveConstraints } from '@/utils/extractionRules'
 
 const SEVERITY_CONFIG = {
@@ -91,6 +91,8 @@ export default function InfoTab({ ontology }: { ontology: OntologyDetail }) {
   const [promptId, setPromptId] = useState('')
   const [modelId, setModelId] = useState('')
   const [modelName, setModelName] = useState('')
+  const [suggestion, setSuggestion] = useState<PromptSuggestion | null>(null)
+  const [suggestionLoading, setSuggestionLoading] = useState(false)
   const [taskStatus, setTaskStatus] = useState<any>(() => {
     // Restore last task result for this ontology so P0 report persists after tab-switch
     try {
@@ -105,6 +107,24 @@ export default function InfoTab({ ontology }: { ontology: OntologyDetail }) {
     queryKey: ['files', ontology.id],
     queryFn: () => ontologyApi.listFiles(ontology.id) as any,
   })
+
+  // Auto-suggest prompt when files exist and no prompt selected
+  useEffect(() => {
+    const fileList = files as any[]
+    if (!promptId && fileList.length > 0 && !suggestion && !suggestionLoading) {
+      setSuggestionLoading(true)
+      ontologyApi.suggestPrompt(ontology.id)
+        .then((res: any) => {
+          setSuggestion(res.data || res)
+          // Auto-select the suggested prompt
+          if (res.data?.prompt_id) {
+            setPromptId(res.data.prompt_id)
+          }
+        })
+        .catch(() => {})
+        .finally(() => setSuggestionLoading(false))
+    }
+  }, [files, promptId, suggestion, suggestionLoading, ontology.id])
 
   const extractMut = useMutation({
     mutationFn: (constraints: string[]) =>
@@ -180,13 +200,28 @@ export default function InfoTab({ ontology }: { ontology: OntologyDetail }) {
         <div className="space-y-3">
           <div>
             <label className="block text-xs font-medium text-gray-600 mb-1">{t('extract.prompt_label')}</label>
-            <select value={promptId} onChange={e => setPromptId(e.target.value)}
+            <select value={promptId} onChange={e => { setPromptId(e.target.value); setSuggestion(null) }}
               className="w-full border rounded-lg px-3 py-2 text-sm">
               <option value="">{t('extract.select_prompt')}</option>
               {(prompts as any[] || []).map((p: any) => (
                 <option key={p.id} value={p.id}>{p.name}（{p.domain}）</option>
               ))}
             </select>
+            {suggestionLoading && (
+              <p className="text-xs text-gray-400 mt-1 flex items-center gap-1">
+                <Loader2 size={11} className="animate-spin" /> AI 分析中...
+              </p>
+            )}
+            {suggestion && !suggestionLoading && (
+              <div className="mt-2 flex items-start gap-2 bg-blue-50 border border-blue-200 rounded-lg px-3 py-2">
+                <Sparkles size={14} className="text-blue-500 mt-0.5 flex-shrink-0" />
+                <div className="text-xs">
+                  <span className="font-medium text-blue-700">AI 推荐：{suggestion.prompt_name}</span>
+                  <span className="text-blue-500 ml-1">（{suggestion.domain} · {Math.round(suggestion.confidence * 100)}%）</span>
+                  <p className="text-blue-500 mt-0.5">{suggestion.reason}</p>
+                </div>
+              </div>
+            )}
           </div>
 
           <div>

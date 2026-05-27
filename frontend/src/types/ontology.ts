@@ -91,4 +91,12 @@ export interface ModelConfig {
   updated_at: string
 }
 
+export interface PromptSuggestion {
+  prompt_id: string
+  prompt_name: string
+  domain: string
+  confidence: number
+  reason: string
+}
+
 export const DOMAINS = ['供应链','采购','财务','医疗','金融','法律','教育','科技','制造','能源','其他']
