@@ -85,13 +85,17 @@ def infer_relations(entities: list, existing_relations: list, text: str,
 def _call_llm(provider: str, api_key: str, api_base: str | None, model: str, messages: list) -> str:
     if provider == "anthropic":
         import anthropic
-        client = anthropic.Anthropic(api_key=api_key)
+        kwargs = {"api_key": api_key}
+        if api_base:
+            kwargs["base_url"] = api_base
+        client = anthropic.Anthropic(**kwargs)
         resp = client.messages.create(
             model=model, max_tokens=8192,
             system=messages[0]["content"],
-            messages=[{"role": "user", "content": messages[1]["content"] + "\n\n```json\n{"}],
+            messages=[{"role": "user", "content": messages[1]["content"]}],
         )
-        return "{" + resp.content[0].text
+        text = resp.content[0].text
+        return text
     else:
         import openai
         kwargs = {"api_key": api_key}

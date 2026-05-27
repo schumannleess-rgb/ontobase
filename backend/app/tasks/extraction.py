@@ -1,6 +1,11 @@
 from celery import Celery
 from app.config import settings
 
+# Import all models so SQLAlchemy mappers can resolve all FKs
+from app.models import (user, ontology, file, prompt, model_config,
+                         entity, logic, action, relation, extraction_task,
+                         rules_config)
+
 celery_app = Celery("ontoprompt", broker=settings.redis_url, backend=settings.redis_url)
 
 
