@@ -83,7 +83,7 @@ const STAGE_PCT: Record<string, number> = {
   'validating output': 65, 'inferring relations': 75, 'saving results': 85, done: 100,
 }
 
-const lastTaskKey = (oid: string) => `ontoprompt_last_task_${oid}`
+const lastTaskKey = (oid: string) => `ontobase_last_task_${oid}`
 
 export default function InfoTab({ ontology }: { ontology: OntologyDetail }) {
   const { t, i18n } = useTranslation()

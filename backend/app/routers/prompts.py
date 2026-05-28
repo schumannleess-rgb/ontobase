@@ -263,6 +263,55 @@ def trigger_retention_review(context: dict) -> dict:
   "logic_rules": [{"name_cn": "规则名", "name_en": "RuleName", "formula": "IF 条件 THEN 结论", "description": "描述", "confidence": 0.9}],
   "actions": []
 }"""},
+    {"name": "深度本体提取 (CoT+FewShot)", "domain": "其他", "content": r"""你是一个专业的本体抽取系统。请从文档中提取所有实体、关系、逻辑规则和可执行动作。
+
+## 文档内容
+{document}
+
+## 抽取步骤（必须逐步完成）
+
+### 第一步：领域识别
+分析文档内容，确定所属领域（如制造业、医疗、金融、物流、IT等），列出该领域8-12个核心实体类型。
+
+### 第二步：实体提取
+逐段阅读文档，识别每一个独立实体：人物、组织、产品、设备、物料、地点、流程、活动、概念、规则、指标、参数、系统、接口、事件、状态。
+要求：至少10个实体。每个实体填写 name_cn、name_en、type、description、properties（至少1个键值对）、confidence。
+
+### 第三步：关系提取
+对每个实体，找出它与文档中其他所有实体的关系。关系类型：属于、包含、组成、使用、依赖、输入、输出、触发、导致、管理、监控、前置、后续、位于、部署。
+要求：至少10条关系，每个实体至少参与1条。
+
+### 第四步：规则和动作提取
+提取所有IF-THEN条件、阈值判断为逻辑规则。提取所有可执行操作为动作。
+规则必须填写 linked_entities。动作必须填写 linked_entities、linked_logic_names、function_code。
+
+### 第五步：自检
+检查：每个实体是否都参与了关系？是否有遗漏的隐含实体？属性是否都有实际值？
+
+## 示例（参考密度标准）
+
+好的提取应该达到这个密度（从一段简短供应链描述中）：
+- 13个实体：仓库、原材料X、原材料Y、工厂B、生产流程、成品Z、质检、分销中心、运输、库存阈值、采购订单、供应商D、库存监控系统
+- 13条关系：每个实体至少连接1条
+- 2条规则：低库存触发规则、质检放行规则
+- 3个动作：触发采购、执行质检、安排运输
+
+差的提取（必须避免）：只提取3-5个实体，关系少于5条，属性为空。
+
+## 输出格式
+返回JSON，不要有多余文字：
+{
+  "entities": [{"name_cn": "中文名", "name_en": "English", "type": "类型", "description": "描述", "properties": {"属性名": "值"}, "confidence": 0.9}],
+  "relations": [{"source": "实体A的name_cn", "target": "实体B的name_cn", "type": "关系类型", "confidence": 0.85}],
+  "logic_rules": [{"name_cn": "规则名", "name_en": "RuleName", "formula": "IF 条件 THEN 结论", "description": "描述", "confidence": 0.9, "linked_entities": ["实体name_cn"]}],
+  "actions": [{"name_cn": "动作名", "name_en": "ActionName", "execution_rule": "触发条件", "description": "描述", "confidence": 0.9, "linked_entities": ["实体name_cn"], "linked_logic_names": ["规则name_cn"], "function_code": "def action_name(context: dict) -> dict:\n    return {'status': 'ok'}"}]
+}
+
+## 质量底线
+- entities: 至少10个
+- relations: 至少10条
+- 所有name_cn和name_en不能为空
+- properties不能为空对象"""},
 ]
 
 @router.get("/templates")

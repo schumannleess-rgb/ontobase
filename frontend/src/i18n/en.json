@@ -183,6 +183,7 @@
   "model": {
     "title": "Model Management",
     "create": "Add Model",
+    "edit": "Edit Model",
     "name": "Name",
     "provider": "Provider",
     "api_base": "API Base URL",

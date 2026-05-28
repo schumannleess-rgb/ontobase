@@ -183,6 +183,7 @@
   "model": {
     "title": "模型管理",
     "create": "添加模型",
+    "edit": "编辑模型",
     "name": "名称",
     "provider": "提供商",
     "api_base": "API Base URL",

@@ -1,4 +1,4 @@
-# nano-ontoprompt
+# OntoBase
 
 **[中文文档](./README_zh.md)**
 
@@ -10,7 +10,7 @@ A lightweight, LLM-powered platform for building domain ontologies from unstruct
 
 An ontology is a formal representation of knowledge in a specific domain — a shared vocabulary of concepts and the relationships between them. Think of it as the structured backbone that turns raw text into machine-readable, queryable knowledge.
 
-In nano-ontoprompt, every ontology is made of three building blocks:
+In OntoBase, every ontology is made of three building blocks:
 
 | Building Block | What it captures | Example |
 |---|---|---|
@@ -61,8 +61,8 @@ Entities are linked through relations (edges in the knowledge graph). The graph 
 ### Option 1 — Docker Compose (recommended)
 
 ```bash
-git clone https://github.com/jingw2/nano-ontoprompt.git
-cd nano-ontoprompt
+git clone https://github.com/your-username/OntoBase.git
+cd OntoBase
 cp .env.example .env          # edit API keys and secrets
 docker compose up --build
 ```
@@ -74,8 +74,8 @@ Open [http://localhost:5173](http://localhost:5173). Default credentials: `admin
 **Prerequisites:** Python 3.11+, Node.js 18+, Redis
 
 ```bash
-git clone https://github.com/jingw2/nano-ontoprompt.git
-cd nano-ontoprompt
+git clone https://github.com/your-username/OntoBase.git
+cd OntoBase
 ```
 
 **Backend**
@@ -147,7 +147,7 @@ In the **Info** tab, download the ontology in JSON, YAML, CSV, Turtle (RDF), or 
 ## Project Structure
 
 ```
-nano-ontoprompt/
+OntoBase/
 ├── backend/
 │   ├── app/
 │   │   ├── api/           # REST API endpoints
@@ -172,7 +172,7 @@ nano-ontoprompt/
 Create a `.env` file in the project root (or in `backend/`):
 
 ```env
-DATABASE_URL=sqlite:///./ontoprompt.db
+DATABASE_URL=sqlite:///./ontobase.db
 REDIS_URL=redis://localhost:6379/0
 SECRET_KEY=change-me-in-production
 ENCRYPTION_KEY=                         # optional: encrypt stored API keys
@@ -184,7 +184,7 @@ FIRST_ADMIN_PASSWORD=changeme123
 
 ## Star History
 
-[![Star History Chart](https://api.star-history.com/svg?repos=jingw2/nano-ontoprompt&type=Date)](https://star-history.com/#jingw2/nano-ontoprompt&Date)
+[![Star History Chart](https://api.star-history.com/svg?repos=your-username/OntoBase&type=Date)](https://star-history.com/#your-username/OntoBase&Date)
 
 ---
 

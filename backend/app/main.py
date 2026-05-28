@@ -69,7 +69,7 @@ async def lifespan(app: FastAPI):
     _seed_db()
     yield
 
-app = FastAPI(title="OntoPrompt API", version="0.1.0", lifespan=lifespan)
+app = FastAPI(title="OntoBase API", version="0.1.0", lifespan=lifespan)
 
 app.add_middleware(
     CORSMiddleware,

@@ -5,12 +5,13 @@ import { useTranslation } from 'react-i18next'
 import { modelApi } from '@/api/ontologies'
 import ConfirmDialog from '@/components/ConfirmDialog'
 import type { ModelConfig } from '@/types/ontology'
-import { Trash2, TestTube2, Plus } from 'lucide-react'
+import { Trash2, TestTube2, Plus, Pencil } from 'lucide-react'
 
 export default function ModelsPage() {
   const { t } = useTranslation()
   const qc = useQueryClient()
   const [showCreate, setShowCreate] = useState(false)
+  const [editTarget, setEditTarget] = useState<ModelConfig | null>(null)
   const [deleteTarget, setDeleteTarget] = useState<ModelConfig | null>(null)
   const [testResult, setTestResult] = useState<Record<string, string>>({})
   const { register, handleSubmit, reset, watch } = useForm<any>()
@@ -27,6 +28,14 @@ export default function ModelsPage() {
       models: data.models_str ? data.models_str.split('\n').map((s: string) => s.trim()).filter(Boolean) : [],
     }),
     onSuccess: () => { qc.invalidateQueries({ queryKey: ['models'] }); setShowCreate(false); reset() },
+  })
+
+  const updateMut = useMutation({
+    mutationFn: ({ id, data }: { id: string; data: any }) => modelApi.update(id, {
+      ...data,
+      models: data.models_str ? data.models_str.split('\n').map((s: string) => s.trim()).filter(Boolean) : [],
+    }),
+    onSuccess: () => { qc.invalidateQueries({ queryKey: ['models'] }); setEditTarget(null); reset() },
   })
 
   const deleteMut = useMutation({
@@ -76,6 +85,10 @@ export default function ModelsPage() {
                     className="p-1.5 border rounded hover:bg-gray-50" title="测试连接">
                     <TestTube2 size={14} />
                   </button>
+                  <button onClick={() => { setEditTarget(m); reset({ ...m, models_str: m.models?.join('\n') || '' }) }}
+                    className="p-1.5 border rounded hover:bg-gray-50" title="编辑">
+                    <Pencil size={14} />
+                  </button>
                   <button onClick={() => setDeleteTarget(m)} className="p-1.5 border rounded hover:bg-gray-50 text-red-500">
                     <Trash2 size={14} />
                   </button>
@@ -124,6 +137,45 @@ export default function ModelsPage() {
               <div className="flex justify-end gap-3 pt-2">
                 <button type="button" onClick={() => setShowCreate(false)} className="px-4 py-2 border rounded-lg text-sm">{t('common.cancel')}</button>
                 <button type="submit" disabled={createMut.isPending} className="px-4 py-2 bg-black text-white rounded-lg text-sm">{t('common.save')}</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
+
+      {editTarget && (
+        <div className="fixed inset-0 bg-black/40 flex items-center justify-center z-50">
+          <div className="bg-white rounded-lg shadow-lg p-6 w-[480px] max-h-screen overflow-y-auto">
+            <h3 className="font-semibold mb-4">{t('model.edit')}</h3>
+            <form onSubmit={handleSubmit(d => updateMut.mutate({ id: editTarget.id, data: d }))} className="space-y-3">
+              <div>
+                <label className="block text-sm font-medium mb-1">{t('model.name')} *</label>
+                <input {...register('name', { required: true })} className="w-full border rounded-lg px-3 py-2 text-sm" />
+              </div>
+              <div>
+                <label className="block text-sm font-medium mb-1">{t('model.provider')} *</label>
+                <select {...register('provider', { required: true })} className="w-full border rounded-lg px-3 py-2 text-sm">
+                  <option value="openai">OpenAI</option>
+                  <option value="anthropic">Anthropic</option>
+                  <option value="compatible">OpenAI-Compatible</option>
+                </select>
+              </div>
+              <div>
+                <label className="block text-sm font-medium mb-1">{t('model.api_key')}</label>
+                <input {...register('api_key')} type="password" className="w-full border rounded-lg px-3 py-2 text-sm" />
+              </div>
+              <div>
+                <label className="block text-sm font-medium mb-1">{t('model.api_base')}</label>
+                <input {...register('api_base')} placeholder="https://api.openai.com/v1" className="w-full border rounded-lg px-3 py-2 text-sm" />
+              </div>
+              <div>
+                <label className="block text-sm font-medium mb-1">{t('model.models')} {t('model.per_line')}</label>
+                <textarea {...register('models_str')} rows={4} placeholder={"gpt-4o\ngpt-4o-mini"}
+                  className="w-full border rounded-lg px-3 py-2 text-sm font-mono resize-none" />
+              </div>
+              <div className="flex justify-end gap-3 pt-2">
+                <button type="button" onClick={() => setEditTarget(null)} className="px-4 py-2 border rounded-lg text-sm">{t('common.cancel')}</button>
+                <button type="submit" disabled={updateMut.isPending} className="px-4 py-2 bg-black text-white rounded-lg text-sm">{t('common.save')}</button>
               </div>
             </form>
           </div>

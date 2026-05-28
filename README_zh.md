@@ -1,4 +1,4 @@
-# nano-ontoprompt
+# OntoBase
 
 **[English Documentation](./README.md)**
 
@@ -10,7 +10,7 @@
 
 本体是对特定领域知识的形式化表示——一套关于概念及其相互关系的共享词汇表。可以把它理解为将原始文本转化为机器可读、可查询知识的结构化骨架。
 
-在 nano-ontoprompt 中，每个本体由三个基本构件组成：
+在 OntoBase 中，每个本体由三个基本构件组成：
 
 | 构件 | 捕获的内容 | 示例 |
 |---|---|---|
@@ -61,8 +61,8 @@
 ### 方式一 — Docker Compose（推荐）
 
 ```bash
-git clone https://github.com/jingw2/nano-ontoprompt.git
-cd nano-ontoprompt
+git clone https://github.com/your-username/OntoBase.git
+cd OntoBase
 cp .env.example .env          # 编辑 API 密钥和密钥配置
 docker compose up --build
 ```
@@ -74,8 +74,8 @@ docker compose up --build
 **前置条件：** Python 3.11+、Node.js 18+、Redis
 
 ```bash
-git clone https://github.com/jingw2/nano-ontoprompt.git
-cd nano-ontoprompt
+git clone https://github.com/your-username/OntoBase.git
+cd OntoBase
 ```
 
 **后端**
@@ -147,7 +147,7 @@ npm run dev
 ## 项目结构
 
 ```
-nano-ontoprompt/
+OntoBase/
 ├── backend/
 │   ├── app/
 │   │   ├── api/           # REST API 接口
@@ -172,7 +172,7 @@ nano-ontoprompt/
 在项目根目录（或 `backend/` 目录）创建 `.env` 文件：
 
 ```env
-DATABASE_URL=sqlite:///./ontoprompt.db
+DATABASE_URL=sqlite:///./ontobase.db
 REDIS_URL=redis://localhost:6379/0
 SECRET_KEY=生产环境请修改此值
 ENCRYPTION_KEY=                         # 可选：用于加密存储的 API 密钥
@@ -184,7 +184,7 @@ FIRST_ADMIN_PASSWORD=changeme123
 
 ## Star 历史
 
-[![Star History Chart](https://api.star-history.com/svg?repos=jingw2/nano-ontoprompt&type=Date)](https://star-history.com/#jingw2/nano-ontoprompt&Date)
+[![Star History Chart](https://api.star-history.com/svg?repos=your-username/OntoBase&type=Date)](https://star-history.com/#your-username/OntoBase&Date)
 
 ---
 

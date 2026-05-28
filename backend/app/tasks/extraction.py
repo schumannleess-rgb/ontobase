@@ -6,7 +6,7 @@ from app.models import (user, ontology, file, prompt, model_config,
                          entity, logic, action, relation, extraction_task,
                          rules_config)
 
-celery_app = Celery("ontoprompt", broker=settings.redis_url, backend=settings.redis_url)
+celery_app = Celery("ontobase", broker=settings.redis_url, backend=settings.redis_url)
 
 
 # ── Confidence calibration (Fix 5) ─────────────────────────────────────────

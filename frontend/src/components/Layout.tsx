@@ -23,7 +23,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
     <div className="flex h-screen bg-gray-50">
       <aside className="w-56 bg-white border-r flex flex-col">
         <div className="p-4 border-b flex items-center justify-between">
-          <h1 className="font-bold text-lg">OntoPrompt</h1>
+          <h1 className="font-bold text-lg">OntoBase</h1>
           <button onClick={() => setLang(lang === 'zh' ? 'en' : 'zh')}
             className="p-1 rounded hover:bg-gray-100 text-gray-500 text-xs">
             {lang === 'zh' ? 'EN' : '中'}

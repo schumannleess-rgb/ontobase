@@ -1,17 +1,17 @@
--- OntoPrompt Seed Data
+-- OntoBase Seed Data
 -- Run after schema creation to populate test data
 
 -- =====================
 -- USERS (3 users)
 -- =====================
 INSERT INTO users (id, username, email, password_hash, role, is_active, created_at, updated_at) VALUES
-  ('u-admin-001', 'admin', 'admin@ontoprompt.local',
+  ('u-admin-001', 'admin', 'admin@ontobase.local',
    '$2b$12$EixZaYVK1fsbw1ZfbX3OXePaWxn96p36WQoeG6Lruj3vjPGga31lW', -- password: changeme123
    'admin', 1, datetime('now'), datetime('now')),
-  ('u-editor-001', 'editor', 'editor@ontoprompt.local',
+  ('u-editor-001', 'editor', 'editor@ontobase.local',
    '$2b$12$EixZaYVK1fsbw1ZfbX3OXePaWxn96p36WQoeG6Lruj3vjPGga31lW',
    'editor', 1, datetime('now'), datetime('now')),
-  ('u-viewer-001', 'viewer', 'viewer@ontoprompt.local',
+  ('u-viewer-001', 'viewer', 'viewer@ontobase.local',
    '$2b$12$EixZaYVK1fsbw1ZfbX3OXePaWxn96p36WQoeG6Lruj3vjPGga31lW',
    'viewer', 1, datetime('now'), datetime('now'));
 

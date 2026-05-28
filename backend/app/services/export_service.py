@@ -57,7 +57,7 @@ def export_ttl(db: Session, ontology_id: str) -> str:
     data = _collect_data(db, ontology_id)
     p = data["project"]
     g = Graph()
-    NS = Namespace(f"http://ontoprompt.local/ontologies/{ontology_id}#")
+    NS = Namespace(f"http://ontobase.local/ontologies/{ontology_id}#")
     g.bind("onto", NS)
     g.bind("owl", OWL)
     g.add((NS[p.name.replace(" ", "_")], RDF.type, OWL.Ontology))
