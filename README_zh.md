@@ -61,7 +61,7 @@
 ### 方式一 — Docker Compose（推荐）
 
 ```bash
-git clone https://github.com/jingw2/nano-ontoprompt.git
+git clone https://github.com/schumannleess-rgb/ontobase.git
 cd nano-ontoprompt
 cp .env.example .env          # 编辑 API 密钥和密钥配置
 docker compose up --build
@@ -74,7 +74,7 @@ docker compose up --build
 **前置条件：** Python 3.11+、Node.js 18+、Redis
 
 ```bash
-git clone https://github.com/jingw2/nano-ontoprompt.git
+git clone https://github.com/schumannleess-rgb/ontobase.git
 cd nano-ontoprompt
 ```
 
@@ -184,7 +184,7 @@ FIRST_ADMIN_PASSWORD=changeme123
 
 ## Star 历史
 
-[![Star History Chart](https://api.star-history.com/svg?repos=jingw2/nano-ontoprompt&type=Date)](https://star-history.com/#jingw2/nano-ontoprompt&Date)
+[![Star History Chart](https://api.star-history.com/svg?repos=schumannleess-rgb/ontobase&type=Date)](https://star-history.com/#schumannleess-rgb/ontobase&Date)
 
 ---
 

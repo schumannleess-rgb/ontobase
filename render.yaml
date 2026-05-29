@@ -3,7 +3,7 @@ services:
     name: ontobase
     runtime: image
     image:
-      url: https://github.com/jingw2/nano-ontoprompt.git
+      url: https://github.com/schumannleess-rgb/ontobase.git
       branch: master
     envVars:
       - key: DATABASE_URL
