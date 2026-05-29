@@ -61,8 +61,8 @@ Entities are linked through relations (edges in the knowledge graph). The graph 
 ### Option 1 — Docker Compose (recommended)
 
 ```bash
-git clone https://github.com/your-username/OntoBase.git
-cd OntoBase
+git clone https://github.com/jingw2/nano-ontoprompt.git
+cd nano-ontoprompt
 cp .env.example .env          # edit API keys and secrets
 docker compose up --build
 ```
@@ -74,8 +74,8 @@ Open [http://localhost:5173](http://localhost:5173). Default credentials: `admin
 **Prerequisites:** Python 3.11+, Node.js 18+, Redis
 
 ```bash
-git clone https://github.com/your-username/OntoBase.git
-cd OntoBase
+git clone https://github.com/jingw2/nano-ontoprompt.git
+cd nano-ontoprompt
 ```
 
 **Backend**
@@ -184,7 +184,7 @@ FIRST_ADMIN_PASSWORD=changeme123
 
 ## Star History
 
-[![Star History Chart](https://api.star-history.com/svg?repos=your-username/OntoBase&type=Date)](https://star-history.com/#your-username/OntoBase&Date)
+[![Star History Chart](https://api.star-history.com/svg?repos=jingw2/nano-ontoprompt&type=Date)](https://star-history.com/#jingw2/nano-ontoprompt&Date)
 
 ---
 

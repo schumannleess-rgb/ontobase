@@ -9,6 +9,7 @@ class Settings(BaseSettings):
     first_admin_password: str = "changeme123"
     uploads_dir: str = "./uploads"
     access_token_expire_minutes: int = 1440  # 24h
+    allowed_origins: str = "http://localhost:5173,http://127.0.0.1:5173"
 
     model_config = {"env_file": ".env"}
 

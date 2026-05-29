@@ -1,0 +1,28 @@
+services:
+  - type: web
+    name: ontobase
+    runtime: image
+    image:
+      url: https://github.com/jingw2/nano-ontoprompt.git
+      branch: master
+    envVars:
+      - key: DATABASE_URL
+        value: sqlite:///./ontobase.db
+      - key: REDIS_URL
+        value: redis://localhost:6379/0
+      - key: SECRET_KEY
+        generateValue: true
+      - key: ENCRYPTION_KEY
+        value: ""
+      - key: FIRST_ADMIN_USER
+        value: admin
+      - key: FIRST_ADMIN_PASSWORD
+        value: changeme123
+      - key: UPLOADS_DIR
+        value: /app/uploads
+    healthCheckPath: /health
+    freeTier: true
+    disk:
+      name: uploads
+      mountPath: /app/uploads
+      sizeGB: 1
