@@ -26,12 +26,12 @@ interface Stats {
 }
 
 const DOMAIN_COLORS: Record<string, string> = {
-  '供应链': 'bg-blue-500',
-  '医疗': 'bg-green-500',
-  '财务': 'bg-yellow-500',
+  '供应链': 'bg-accent',
+  '医疗': 'bg-success',
+  '财务': 'bg-warning',
   '法律': 'bg-purple-500',
   '教育': 'bg-pink-500',
-  '其他': 'bg-gray-400',
+  '其他': 'bg-text-4',
 }
 
 export default function OverviewPage() {
@@ -43,13 +43,13 @@ export default function OverviewPage() {
   })
 
   const cards = [
-    { key: 'ontology_count', label: t('overview.ontology_count'), color: 'border-blue-200', icon: '🗂️' },
-    { key: 'entity_count', label: t('overview.entity_count'), color: 'border-green-200', icon: '📦' },
-    { key: 'logic_count', label: t('overview.logic_count'), color: 'border-purple-200', icon: '⚖️' },
-    { key: 'action_count', label: t('overview.action_count'), color: 'border-orange-200', icon: '⚡' },
+    { key: 'ontology_count', label: t('overview.ontology_count'), icon: '🗂️' },
+    { key: 'entity_count', label: t('overview.entity_count'), icon: '📦' },
+    { key: 'logic_count', label: t('overview.logic_count'), icon: '⚖️' },
+    { key: 'action_count', label: t('overview.action_count'), icon: '⚡' },
   ]
 
-  if (isLoading) return <p className="text-gray-400 p-6">{t('common.loading')}</p>
+  if (isLoading) return <p className="text-text-4 p-6">{t('common.loading')}</p>
 
   const domainEntries = Object.entries(data?.domain_counts ?? {}).sort((a, b) => b[1] - a[1])
   const maxDomainCount = Math.max(...domainEntries.map(([, v]) => v), 1)
@@ -59,48 +59,48 @@ export default function OverviewPage() {
 
   return (
     <div className="space-y-6">
-      <h2 className="text-xl font-semibold">{t('overview.title')}</h2>
+      <h2 className="text-xl font-semibold text-text-1">{t('overview.title')}</h2>
 
       {/* Stat cards */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        {cards.map(({ key, label, color, icon }) => (
-          <div key={key} className={`bg-white rounded-xl border ${color} p-5`}>
+        {cards.map(({ key, label, icon }) => (
+          <div key={key} className="bg-card rounded-xl border border-border p-5 hover:shadow-md transition-shadow">
             <div className="flex items-center justify-between mb-2">
-              <p className="text-sm text-gray-500">{label}</p>
+              <p className="text-sm text-text-3 uppercase tracking-wide font-medium">{label}</p>
               <span className="text-xl">{icon}</span>
             </div>
-            <p className="text-4xl font-bold">{data?.[key as keyof Stats] ?? 0}</p>
+            <p className="text-4xl font-bold text-text-1">{data?.[key as keyof Stats] ?? 0}</p>
           </div>
         ))}
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Recent ontologies */}
-        <div className="lg:col-span-2 bg-white rounded-xl border p-5">
-          <h3 className="font-semibold mb-4 text-gray-800">{t('overview.recent_updated')}</h3>
+        <div className="lg:col-span-2 bg-card rounded-xl border border-border p-5">
+          <h3 className="font-semibold mb-4 text-text-1">{t('overview.recent_updated')}</h3>
           {(data?.recent_ontologies ?? []).length === 0 ? (
-            <p className="text-gray-400 text-sm py-6 text-center">{t('overview.empty')}</p>
+            <p className="text-text-4 text-sm py-6 text-center">{t('overview.empty')}</p>
           ) : (
-            <div className="divide-y">
+            <div className="divide-y divide-border-subtle">
               {(data?.recent_ontologies ?? []).map(o => (
                 <div
                   key={o.id}
-                  className="py-3 flex items-center gap-3 cursor-pointer hover:bg-gray-50 -mx-2 px-2 rounded transition-colors"
+                  className="py-3 flex items-center gap-3 cursor-pointer hover:bg-hover -mx-2 px-2 rounded transition-colors"
                   onClick={() => navigate(`/ontologies/${o.id}`)}
                 >
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-2">
-                      <span className="font-medium text-sm truncate">{o.name}</span>
+                      <span className="font-medium text-sm truncate text-text-1">{o.name}</span>
                       <StatusBadge status={o.status} />
                     </div>
-                    <p className="text-xs text-gray-400 mt-0.5">{o.domain}</p>
+                    <p className="text-xs text-text-4 mt-0.5">{o.domain}</p>
                   </div>
-                  <div className="flex gap-3 text-xs text-gray-500 flex-shrink-0">
+                  <div className="flex gap-3 text-xs text-text-3 flex-shrink-0">
                     <span title={t('overview.entities_label')}>📦 {o.entity_count}</span>
                     <span title={t('overview.logic_label')}>⚖️ {o.logic_count}</span>
                     <span title={t('overview.actions_label')}>⚡ {o.action_count}</span>
                   </div>
-                  <span className="text-xs text-gray-400 flex-shrink-0 hidden sm:block">
+                  <span className="text-xs text-text-4 flex-shrink-0 hidden sm:block">
                     {o.updated_at ? new Date(o.updated_at).toLocaleDateString(locale) : '—'}
                   </span>
                 </div>
@@ -109,24 +109,24 @@ export default function OverviewPage() {
           )}
         </div>
 
-        {/* Right column: domain distribution + status breakdown */}
+        {/* Right column */}
         <div className="space-y-5">
           {/* Domain distribution */}
-          <div className="bg-white rounded-xl border p-5">
-            <h3 className="font-semibold mb-4 text-gray-800">{t('overview.domain_dist')}</h3>
+          <div className="bg-card rounded-xl border border-border p-5">
+            <h3 className="font-semibold mb-4 text-text-1">{t('overview.domain_dist')}</h3>
             {domainEntries.length === 0 ? (
-              <p className="text-gray-400 text-sm text-center py-4">{t('overview.no_data')}</p>
+              <p className="text-text-4 text-sm text-center py-4">{t('overview.no_data')}</p>
             ) : (
               <div className="space-y-2.5">
                 {domainEntries.map(([domain, count]) => (
                   <div key={domain}>
-                    <div className="flex items-center justify-between text-xs text-gray-600 mb-1">
+                    <div className="flex items-center justify-between text-xs text-text-2 mb-1">
                       <span>{domain}</span>
-                      <span className="font-medium">{count}</span>
+                      <span className="font-medium text-text-1">{count}</span>
                     </div>
-                    <div className="w-full bg-gray-100 rounded-full h-1.5">
+                    <div className="w-full bg-border-subtle rounded-full h-1.5">
                       <div
-                        className={`h-1.5 rounded-full ${DOMAIN_COLORS[domain] ?? 'bg-gray-400'}`}
+                        className={`h-1.5 rounded-full ${DOMAIN_COLORS[domain] ?? 'bg-text-4'}`}
                         style={{ width: `${(count / maxDomainCount) * 100}%` }}
                       />
                     </div>
@@ -138,13 +138,13 @@ export default function OverviewPage() {
 
           {/* Status breakdown */}
           {totalOntologies > 0 && (
-            <div className="bg-white rounded-xl border p-5">
-              <h3 className="font-semibold mb-4 text-gray-800">{t('overview.ont_status')}</h3>
+            <div className="bg-card rounded-xl border border-border p-5">
+              <h3 className="font-semibold mb-4 text-text-1">{t('overview.ont_status')}</h3>
               <div className="space-y-2">
                 {statusEntries.map(([status, count]) => (
                   <div key={status} className="flex items-center justify-between text-sm">
                     <StatusBadge status={status} />
-                    <span className="font-medium text-gray-700">{count}</span>
+                    <span className="font-medium text-text-2">{count}</span>
                   </div>
                 ))}
               </div>

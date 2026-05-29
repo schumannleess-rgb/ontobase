@@ -25,7 +25,7 @@ function ChipEditor({
   }[color]
 
   if (!editing) {
-    if (items.length === 0) return <p className="text-sm text-gray-400">暂无</p>
+    if (items.length === 0) return <p className="text-sm text-text-4">暂无</p>
     return (
       <div className="flex flex-wrap gap-2">
         {items.map(item => (
@@ -53,14 +53,14 @@ function ChipEditor({
       {availableOptions.length > 0 && (
         <div className="flex items-center gap-2">
           <select value={addId} onChange={e => setAddId(e.target.value)}
-            className="flex-1 border rounded-lg px-2 py-1.5 text-xs">
+            className="flex-1 border border-border rounded-lg px-2 py-1.5 text-xs">
             <option value="">— 选择添加 —</option>
             {availableOptions.map(o => (
               <option key={o.id} value={o.id}>{o.label}</option>
             ))}
           </select>
           <button disabled={!addId} onClick={() => { if (addId) { onAdd(addId); setAddId('') } }}
-            className="flex items-center gap-1 px-2.5 py-1.5 bg-black text-white rounded-lg text-xs disabled:opacity-40">
+            className="flex items-center gap-1 px-2.5 py-1.5 bg-accent text-white rounded-lg text-xs disabled:opacity-40">
             <Plus size={12} /> 添加
           </button>
         </div>
@@ -133,7 +133,7 @@ export default function LogicDetailPage() {
     setEditing(true)
   }
 
-  if (isLoading) return <div className="p-6 text-gray-400">加载中...</div>
+  if (isLoading) return <div className="p-6 text-text-4">加载中...</div>
   if (!rule) return <div className="p-6 text-red-500">逻辑规则未找到</div>
 
   // Related entities: name_cn listed in rule.linked_entities
@@ -183,29 +183,29 @@ export default function LogicDetailPage() {
       {/* Header */}
       <div className="flex items-center justify-between">
         <button onClick={() => navigate(`/ontologies/${oid}?tab=logic`)}
-          className="flex items-center gap-2 text-gray-500 hover:text-black text-sm">
+          className="flex items-center gap-2 text-text-3 hover:text-text-1 text-sm">
           <ArrowLeft size={16} /> 返回逻辑规则列表
         </button>
         <div className="flex items-center gap-2">
           {editing ? (
             <>
               <button onClick={() => setEditing(false)}
-                className="flex items-center gap-1.5 px-3 py-1.5 border rounded-lg text-sm text-gray-600 hover:bg-gray-50">
+                className="flex items-center gap-1.5 px-3 py-1.5 border border-border rounded-lg text-sm text-text-2 hover:bg-hover">
                 <X size={14} /> 取消
               </button>
               <button onClick={handleSubmit(onSubmit)}
-                className="flex items-center gap-1.5 px-3 py-1.5 bg-black text-white rounded-lg text-sm">
+                className="flex items-center gap-1.5 px-3 py-1.5 bg-accent text-white rounded-lg text-sm">
                 <Save size={14} /> 保存
               </button>
             </>
           ) : (
             <>
               <button onClick={startEdit}
-                className="flex items-center gap-1.5 px-3 py-1.5 border rounded-lg text-sm text-gray-600 hover:bg-gray-50">
+                className="flex items-center gap-1.5 px-3 py-1.5 border border-border rounded-lg text-sm text-text-2 hover:bg-hover">
                 <Pencil size={14} /> 编辑
               </button>
               <button onClick={() => setShowDeleteConfirm(true)}
-                className="flex items-center gap-1.5 px-3 py-1.5 border border-red-200 text-red-500 rounded-lg text-sm hover:bg-red-50">
+                className="flex items-center gap-1.5 px-3 py-1.5 border border-error/20 text-error rounded-lg text-sm hover:bg-error-light">
                 <Trash2 size={14} /> 删除
               </button>
             </>
@@ -214,74 +214,74 @@ export default function LogicDetailPage() {
       </div>
 
       {/* Rule Info Card */}
-      <div className="bg-white border rounded-xl p-6">
+      <div className="bg-card border border-border rounded-xl p-6">
         <h3 className="font-semibold mb-4">规则信息</h3>
         {editing ? (
           <form className="space-y-4">
             <div className="grid grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs text-gray-500 mb-1">中文名 *</label>
-                <input {...register('name_cn', { required: true })} className="w-full border rounded-lg px-3 py-2 text-sm" />
+                <label className="block text-xs text-text-3 mb-1">中文名 *</label>
+                <input {...register('name_cn', { required: true })} className="w-full border border-border rounded-lg px-3 py-2 text-sm" />
               </div>
               <div>
-                <label className="block text-xs text-gray-500 mb-1">英文名</label>
-                <input {...register('name_en')} className="w-full border rounded-lg px-3 py-2 text-sm" />
+                <label className="block text-xs text-text-3 mb-1">英文名</label>
+                <input {...register('name_en')} className="w-full border border-border rounded-lg px-3 py-2 text-sm" />
               </div>
               <div>
-                <label className="block text-xs text-gray-500 mb-1">置信度 (0-1)</label>
-                <input {...register('confidence', { valueAsNumber: true })} type="number" step="0.01" min="0" max="1" className="w-full border rounded-lg px-3 py-2 text-sm" />
+                <label className="block text-xs text-text-3 mb-1">置信度 (0-1)</label>
+                <input {...register('confidence', { valueAsNumber: true })} type="number" step="0.01" min="0" max="1" className="w-full border border-border rounded-lg px-3 py-2 text-sm" />
               </div>
             </div>
             <div>
-              <label className="block text-xs text-gray-500 mb-1">公式</label>
-              <input {...register('formula')} className="w-full border rounded-lg px-3 py-2 text-sm font-mono" />
+              <label className="block text-xs text-text-3 mb-1">公式</label>
+              <input {...register('formula')} className="w-full border border-border rounded-lg px-3 py-2 text-sm font-mono" />
             </div>
             <div>
-              <label className="block text-xs text-gray-500 mb-1">描述</label>
-              <textarea {...register('description')} rows={3} className="w-full border rounded-lg px-3 py-2 text-sm resize-none" />
+              <label className="block text-xs text-text-3 mb-1">描述</label>
+              <textarea {...register('description')} rows={3} className="w-full border border-border rounded-lg px-3 py-2 text-sm resize-none" />
             </div>
           </form>
         ) : (
           <div className="space-y-4">
             <div className="grid grid-cols-2 gap-4">
               <div>
-                <p className="text-xs text-gray-500 mb-1">中文名</p>
+                <p className="text-xs text-text-3 mb-1">中文名</p>
                 <p className="text-sm font-medium">{rule.name_cn}</p>
               </div>
               <div>
-                <p className="text-xs text-gray-500 mb-1">英文名</p>
+                <p className="text-xs text-text-3 mb-1">英文名</p>
                 <p className="text-sm">{rule.name_en || '—'}</p>
               </div>
               <div>
-                <p className="text-xs text-gray-500 mb-1">版本</p>
+                <p className="text-xs text-text-3 mb-1">版本</p>
                 <p className="text-sm font-mono">{rule.version}</p>
               </div>
               <div>
-                <p className="text-xs text-gray-500 mb-1">置信度</p>
+                <p className="text-xs text-text-3 mb-1">置信度</p>
                 <div className="flex items-center gap-3">
                   <div className="w-32"><ConfidenceBar value={rule.confidence} /></div>
-                  <span className="text-sm text-gray-600">{Math.round(rule.confidence * 100)}%</span>
+                  <span className="text-sm text-text-2">{Math.round(rule.confidence * 100)}%</span>
                 </div>
               </div>
             </div>
             {rule.formula && (
               <div>
-                <p className="text-xs text-gray-500 mb-1">公式</p>
-                <div className="bg-gray-50 rounded-lg p-3 font-mono text-xs text-gray-700 whitespace-pre-wrap">{rule.formula}</div>
+                <p className="text-xs text-text-3 mb-1">公式</p>
+                <div className="bg-border-subtle rounded-lg p-3 font-mono text-xs text-text-1 whitespace-pre-wrap">{rule.formula}</div>
               </div>
             )}
             <div>
-              <p className="text-xs text-gray-500 mb-1">描述</p>
-              <p className="text-sm text-gray-700">{rule.description || '—'}</p>
+              <p className="text-xs text-text-3 mb-1">描述</p>
+              <p className="text-sm text-text-1">{rule.description || '—'}</p>
             </div>
             <div className="grid grid-cols-2 gap-4 pt-2 border-t">
               <div>
-                <p className="text-xs text-gray-500 mb-1">创建时间</p>
-                <p className="text-xs text-gray-600">{formatDate(rule.created_at)}</p>
+                <p className="text-xs text-text-3 mb-1">创建时间</p>
+                <p className="text-xs text-text-2">{formatDate(rule.created_at)}</p>
               </div>
               <div>
-                <p className="text-xs text-gray-500 mb-1">更新时间</p>
-                <p className="text-xs text-gray-600">{formatDate(rule.updated_at)}</p>
+                <p className="text-xs text-text-3 mb-1">更新时间</p>
+                <p className="text-xs text-text-2">{formatDate(rule.updated_at)}</p>
               </div>
             </div>
           </div>
@@ -289,11 +289,11 @@ export default function LogicDetailPage() {
       </div>
 
       {/* Related Entities — inline link management */}
-      <div className="bg-white border rounded-xl p-6">
+      <div className="bg-card border border-border rounded-xl p-6">
         <div className="flex items-center justify-between mb-4">
           <h3 className="font-semibold">关联实体</h3>
           <button onClick={() => setEntitiesEditing(v => !v)}
-            className={`flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs border ${entitiesEditing ? 'bg-black text-white border-black' : 'text-gray-500 hover:bg-gray-50'}`}>
+            className={`flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs border ${entitiesEditing ? 'bg-accent text-white border-accent' : 'text-text-3 hover:bg-hover'}`}>
             {entitiesEditing ? <><Check size={11} /> 完成</> : <><Pencil size={11} /> 编辑</>}
           </button>
         </div>
@@ -308,11 +308,11 @@ export default function LogicDetailPage() {
       </div>
 
       {/* Related Actions — inline link management */}
-      <div className="bg-white border rounded-xl p-6">
+      <div className="bg-card border border-border rounded-xl p-6">
         <div className="flex items-center justify-between mb-4">
           <h3 className="font-semibold">关联动作</h3>
           <button onClick={() => setActionsEditing(v => !v)}
-            className={`flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs border ${actionsEditing ? 'bg-black text-white border-black' : 'text-gray-500 hover:bg-gray-50'}`}>
+            className={`flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs border ${actionsEditing ? 'bg-accent text-white border-accent' : 'text-text-3 hover:bg-hover'}`}>
             {actionsEditing ? <><Check size={11} /> 完成</> : <><Pencil size={11} /> 编辑</>}
           </button>
         </div>
@@ -329,14 +329,14 @@ export default function LogicDetailPage() {
       {/* Delete Confirm Dialog */}
       {showDeleteConfirm && (
         <div className="fixed inset-0 bg-black/40 flex items-center justify-center z-50">
-          <div className="bg-white rounded-xl shadow-lg p-6 w-80">
+          <div className="bg-card rounded-xl shadow-lg p-6 w-80">
             <h3 className="font-semibold mb-2">确认删除</h3>
-            <p className="text-sm text-gray-600 mb-4">确定要删除规则「{rule.name_cn}」吗？此操作不可撤销。</p>
+            <p className="text-sm text-text-2 mb-4">确定要删除规则「{rule.name_cn}」吗？此操作不可撤销。</p>
             <div className="flex justify-end gap-3">
               <button onClick={() => setShowDeleteConfirm(false)}
-                className="px-4 py-2 border rounded-lg text-sm">取消</button>
+                className="px-4 py-2 border border-border rounded-lg text-sm">取消</button>
               <button onClick={() => deleteMut.mutate()}
-                className="px-4 py-2 bg-red-500 text-white rounded-lg text-sm">删除</button>
+                className="px-4 py-2 bg-error text-white rounded-lg text-sm">删除</button>
             </div>
           </div>
         </div>

@@ -95,25 +95,25 @@ export default function PromptDetailPage() {
   return (
     <div className="max-w-3xl">
       <div className="flex items-center gap-3 mb-6">
-        <button onClick={() => navigate('/prompts')} className="text-gray-500 hover:text-black text-sm">{t('ontology.back')}</button>
+        <button onClick={() => navigate('/prompts')} className="text-text-3 hover:text-text-1 text-sm">{t('ontology.back')}</button>
         <h2 className="text-xl font-semibold">{isCreate ? t('prompt.create_title') : t('prompt.edit_title')}</h2>
       </div>
 
-      <form onSubmit={handleSubmit(onSubmit)} className="bg-white border rounded-lg p-6 space-y-5">
+      <form onSubmit={handleSubmit(onSubmit)} className="bg-card border border-border rounded-lg p-6 space-y-5">
         <div className="grid grid-cols-2 gap-4">
           <div>
             <label className="block text-sm font-medium mb-1">{t('prompt.name_label')}</label>
-            <input {...register('name', { required: true })} className="w-full border rounded-lg px-3 py-2 text-sm" />
+            <input {...register('name', { required: true })} className="w-full border border-border rounded-lg px-3 py-2 text-sm" />
           </div>
           <div>
             <label className="block text-sm font-medium mb-1">{t('prompt.version_label')}</label>
-            <input {...register('version')} className="w-full border rounded-lg px-3 py-2 text-sm" placeholder="v1.0" />
+            <input {...register('version')} className="w-full border border-border rounded-lg px-3 py-2 text-sm" placeholder="v1.0" />
           </div>
         </div>
 
         <div>
           <label className="block text-sm font-medium mb-1">{t('prompt.domain_label')}</label>
-          <select {...register('domain', { required: true })} className="w-full border rounded-lg px-3 py-2 text-sm">
+          <select {...register('domain', { required: true })} className="w-full border border-border rounded-lg px-3 py-2 text-sm">
             {DOMAINS.map(d => <option key={d}>{d}</option>)}
           </select>
         </div>
@@ -123,25 +123,25 @@ export default function PromptDetailPage() {
             <label className="block text-sm font-medium">{t('prompt.content_label')}</label>
             {isCreate && (
               <button type="button" onClick={handleGenerate} disabled={generating}
-                className="flex items-center gap-1.5 px-3 py-1.5 bg-indigo-600 hover:bg-indigo-700 disabled:opacity-50 text-white rounded-lg text-xs font-medium transition-colors">
+                className="flex items-center gap-1.5 px-3 py-1.5 bg-accent hover:bg-accent-hover disabled:opacity-50 text-white rounded-lg text-xs font-medium transition-colors">
                 <Wand2 size={13} />
                 {generating ? t('prompt.generating') : t('prompt.generate_btn')}
               </button>
             )}
           </div>
           {generateMsg && (
-            <p className={`text-xs mb-2 ${generateError ? 'text-red-500' : 'text-green-600'}`}>
+            <p className={`text-xs mb-2 ${generateError ? 'text-error' : 'text-success'}`}>
               {generateMsg}
             </p>
           )}
           <textarea {...register('content', { required: true })} rows={18}
-            className="w-full border rounded-lg px-3 py-2 text-sm font-mono resize-y" />
+            className="w-full border border-border rounded-lg px-3 py-2 text-sm font-mono resize-y" />
         </div>
 
-        <div className="flex justify-end gap-3 pt-2 border-t">
-          <button type="button" onClick={() => navigate('/prompts')} className="px-4 py-2 border rounded-lg text-sm">{t('common.cancel')}</button>
+        <div className="flex justify-end gap-3 pt-2 border-t border-border">
+          <button type="button" onClick={() => navigate('/prompts')} className="px-4 py-2 border border-border rounded-lg text-sm">{t('common.cancel')}</button>
           <button type="submit" disabled={isPending}
-            className="px-4 py-2 bg-black text-white rounded-lg text-sm disabled:opacity-50">
+            className="px-4 py-2 bg-accent text-white rounded-lg text-sm disabled:opacity-50">
             {isPending ? t('prompt.saving') : t('common.save')}
           </button>
         </div>

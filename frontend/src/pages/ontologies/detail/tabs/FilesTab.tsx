@@ -70,47 +70,47 @@ export default function FilesTab({ ontologyId }: { ontologyId: string }) {
     <div className="space-y-4">
       <div {...getRootProps()}
         className={`border-2 border-dashed rounded-lg p-8 text-center cursor-pointer transition-colors ${
-          uploadState ? 'border-black bg-gray-50 cursor-default' :
-          isDragActive ? 'border-black bg-gray-50' : 'border-gray-300 hover:border-gray-400'
+          uploadState ? 'border-accent bg-border-subtle cursor-default' :
+          isDragActive ? 'border-accent bg-border-subtle' : 'border-border hover:border-text-4'
         }`}>
         <input {...getInputProps()} disabled={!!uploadState} />
-        <Upload className="mx-auto mb-2 text-gray-400" size={32} />
+        <Upload className="mx-auto mb-2 text-text-4" size={32} />
         {uploadState ? (
           <div className="space-y-2">
-            <p className="text-sm text-gray-600 font-medium">
+            <p className="text-sm text-text-2 font-medium">
               {t('files.uploading', { current: uploadState.current, total: uploadState.total })}
             </p>
-            <p className="text-xs text-gray-400 truncate max-w-xs mx-auto" title={uploadState.filename}>
+            <p className="text-xs text-text-4 truncate max-w-xs mx-auto" title={uploadState.filename}>
               {uploadState.filename}
             </p>
-            <div className="w-full max-w-xs mx-auto bg-gray-200 rounded-full h-1.5">
+            <div className="w-full max-w-xs mx-auto bg-border rounded-full h-1.5">
               <div
-                className="h-1.5 rounded-full bg-black transition-all duration-200"
+                className="h-1.5 rounded-full bg-accent transition-all duration-200"
                 style={{ width: `${uploadState.pct}%` }}
               />
             </div>
-            <p className="text-xs text-gray-400">{uploadState.pct}%</p>
+            <p className="text-xs text-text-4">{uploadState.pct}%</p>
           </div>
         ) : (
           <>
-            <p className="text-sm text-gray-500">
+            <p className="text-sm text-text-3">
               {isDragActive ? t('files.drop_release') : t('files.drag_hint')}
             </p>
-            <p className="text-xs text-gray-400 mt-1">{t('files.supported')}</p>
+            <p className="text-xs text-text-4 mt-1">{t('files.supported')}</p>
           </>
         )}
       </div>
 
-      {isLoading ? <p className="text-gray-400 text-sm">{t('common.loading')}</p> : (
-        <div className="bg-white rounded-lg border overflow-hidden">
+      {isLoading ? <p className="text-text-4 text-sm">{t('common.loading')}</p> : (
+        <div className="bg-card rounded-lg border border-border overflow-hidden">
           {(files as any[]).length === 0 ? (
-            <p className="text-center text-gray-400 py-8 text-sm">{t('files.empty')}</p>
+            <p className="text-center text-text-4 py-8 text-sm">{t('files.empty')}</p>
           ) : (
             <table className="w-full text-sm">
-              <thead className="bg-gray-50 border-b">
+              <thead className="bg-border-subtle border-b">
                 <tr>
                   {[t('files.col_name'), t('files.col_size'), t('files.col_type'), t('files.col_uploaded'), t('files.col_actions')].map(h => (
-                    <th key={h} className="px-4 py-3 text-left text-gray-500 font-medium text-xs">{h}</th>
+                    <th key={h} className="px-4 py-3 text-left text-text-3 font-medium text-xs">{h}</th>
                   ))}
                 </tr>
               </thead>
@@ -118,12 +118,12 @@ export default function FilesTab({ ontologyId }: { ontologyId: string }) {
                 {(files as any[]).map((f: any) => (
                   <tr key={f.id} className="border-b">
                     <td className="px-4 py-3">{f.filename}</td>
-                    <td className="px-4 py-3 text-gray-500">{formatSize(f.file_size)}</td>
-                    <td className="px-4 py-3 text-gray-500">{f.mime_type || '—'}</td>
-                    <td className="px-4 py-3 text-gray-500">{new Date(f.created_at).toLocaleString()}</td>
+                    <td className="px-4 py-3 text-text-3">{formatSize(f.file_size)}</td>
+                    <td className="px-4 py-3 text-text-3">{f.mime_type || '—'}</td>
+                    <td className="px-4 py-3 text-text-3">{new Date(f.created_at).toLocaleString()}</td>
                     <td className="px-4 py-3">
                       <button onClick={() => deleteMut.mutate(f.id)}
-                        className="text-red-500 hover:text-red-700">
+                        className="text-error hover:opacity-80">
                         <Trash2 size={14} />
                       </button>
                     </td>

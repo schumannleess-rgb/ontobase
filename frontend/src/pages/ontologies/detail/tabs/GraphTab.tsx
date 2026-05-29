@@ -282,12 +282,12 @@ export default function GraphTab({ ontologyId }: { ontologyId: string }) {
     return () => { if (cyRef.current) { cyRef.current.destroy(); cyRef.current = null } }
   }, [data, layout])
 
-  if (isLoading) return <div className="text-gray-400 text-center py-12">加载图谱中...</div>
+  if (isLoading) return <div className="text-text-4 text-center py-12">加载图谱中...</div>
   if (initError) return (
-    <div className="bg-red-50 border border-red-200 rounded-lg p-8 text-center">
-      <p className="text-red-600 font-medium mb-2">知识图谱渲染失败</p>
-      <p className="text-red-400 text-sm font-mono mb-4">{initError}</p>
-      <button onClick={() => setInitError(null)} className="px-3 py-1.5 text-sm border border-red-300 text-red-500 rounded-lg hover:bg-red-100">重试</button>
+    <div className="bg-error-light border border-error/20 rounded-lg p-8 text-center">
+      <p className="text-error font-medium mb-2">知识图谱渲染失败</p>
+      <p className="text-error/70 text-sm font-mono mb-4">{initError}</p>
+      <button onClick={() => setInitError(null)} className="px-3 py-1.5 text-sm border border-error/30 text-error rounded-lg hover:bg-error-light">重试</button>
     </div>
   )
 
@@ -298,18 +298,18 @@ export default function GraphTab({ ontologyId }: { ontologyId: string }) {
     <div className="space-y-3">
       {/* Toolbar */}
       <div className="flex items-center gap-3 flex-wrap">
-        <div className="flex items-center gap-2 text-sm text-gray-600">
+        <div className="flex items-center gap-2 text-sm text-text-2">
           <span className="font-medium">节点 {meta?.entity_count ?? 0}</span>
-          <span className="text-gray-300">|</span>
+          <span className="text-text-4">|</span>
           <span className="font-medium">边 {meta?.relation_count ?? 0}</span>
         </div>
 
         {/* Layout selector */}
         <div className="flex items-center gap-1 text-sm border rounded px-2 py-1">
-          <span className="text-gray-500 text-xs mr-1">布局</span>
+          <span className="text-text-3 text-xs mr-1">布局</span>
           {(['cose', 'breadthfirst', 'circle'] as const).map(l => (
             <button key={l} onClick={() => setLayout(l)}
-              className={`px-2 py-0.5 rounded text-xs ${layout === l ? 'bg-blue-600 text-white' : 'text-gray-600 hover:bg-gray-100'}`}>
+              className={`px-2 py-0.5 rounded text-xs ${layout === l ? 'bg-accent text-white' : 'text-text-2 hover:bg-hover'}`}>
               {l === 'cose' ? '力导向' : l === 'breadthfirst' ? '层级' : '圆形'}
             </button>
           ))}
@@ -319,18 +319,18 @@ export default function GraphTab({ ontologyId }: { ontologyId: string }) {
         {cyRef.current && (
           <div className="flex items-center gap-1">
             <button onClick={() => cyRef.current?.zoom(cyRef.current.zoom() * 1.2)}
-              className="p-1 rounded hover:bg-gray-100 text-gray-600"><ZoomIn size={15} /></button>
+              className="p-1 rounded hover:bg-hover text-text-2"><ZoomIn size={15} /></button>
             <button onClick={() => cyRef.current?.zoom(cyRef.current.zoom() * 0.8)}
-              className="p-1 rounded hover:bg-gray-100 text-gray-600"><ZoomOut size={15} /></button>
+              className="p-1 rounded hover:bg-hover text-text-2"><ZoomOut size={15} /></button>
             <button onClick={() => cyRef.current?.fit(undefined, 50)}
-              className="p-1 rounded hover:bg-gray-100 text-gray-600"><Maximize2 size={15} /></button>
+              className="p-1 rounded hover:bg-hover text-text-2"><Maximize2 size={15} /></button>
           </div>
         )}
 
-        {info && <span className="bg-blue-50 text-blue-700 px-3 py-1 rounded-full text-sm">{info}</span>}
+        {info && <span className="bg-accent-light text-accent px-3 py-1 rounded-full text-sm">{info}</span>}
         {selected?.source && (
           <button onClick={() => deleteMut.mutate(selected.id)}
-            className="text-red-500 hover:underline text-xs ml-auto">删除此关系</button>
+            className="text-error hover:underline text-xs ml-auto">删除此关系</button>
         )}
       </div>
 
@@ -338,7 +338,7 @@ export default function GraphTab({ ontologyId }: { ontologyId: string }) {
       {legendTypes.length > 0 && (
         <div className="flex flex-wrap gap-2">
           {legendTypes.map(({ type, color }) => (
-            <span key={type} className="flex items-center gap-1 text-xs text-gray-600 bg-white border rounded-full px-2 py-0.5">
+            <span key={type} className="flex items-center gap-1 text-xs text-text-2 bg-card border border-border rounded-full px-2 py-0.5">
               <span className="inline-block w-2.5 h-2.5 rounded-full flex-shrink-0" style={{ backgroundColor: color }} />
               {type}
             </span>
@@ -347,11 +347,11 @@ export default function GraphTab({ ontologyId }: { ontologyId: string }) {
       )}
 
       {isEmpty ? (
-        <div className="bg-white border rounded-lg h-96 flex items-center justify-center text-gray-400">
+        <div className="bg-card border border-border rounded-lg h-96 flex items-center justify-center text-text-4">
           <p>暂无图谱数据 — 请先上传文件并执行 LLM 提取</p>
         </div>
       ) : (
-        <div ref={containerRef} className="bg-white border rounded-lg" style={{ height: '580px' }} />
+        <div ref={containerRef} className="bg-card border border-border rounded-lg" style={{ height: '580px' }} />
       )}
     </div>
   )

@@ -114,14 +114,14 @@ export default function SettingsPage() {
 
   return (
     <div>
-      <h2 className="text-xl font-semibold mb-6">{t('settings.title')}</h2>
+      <h2 className="text-xl font-semibold mb-6 text-text-1">{t('settings.title')}</h2>
 
-      <div className="border-b mb-6">
+      <div className="border-b border-border mb-6">
         <div className="flex gap-1">
           {tabs.map(tab => (
             <button key={tab.key}
               onClick={() => setActiveTab(tab.key)}
-              className={`px-4 py-2 text-sm font-medium border-b-2 ${activeTab === tab.key ? 'border-black' : 'border-transparent text-gray-500'}`}>
+              className={`px-4 py-2 text-sm font-medium border-b-2 ${activeTab === tab.key ? 'border-accent text-text-1' : 'border-transparent text-text-3'}`}>
               {tab.label}
             </button>
           ))}
@@ -130,27 +130,27 @@ export default function SettingsPage() {
 
       {activeTab === 'rules' && (
         <div className="max-w-lg">
-          <div className="bg-white border rounded-lg p-6 space-y-4">
-            {isLoading ? <p className="text-gray-400">{t('common.loading')}</p> : (rules as any[]).map((r: any) => (
+          <div className="bg-card border border-border rounded-lg p-6 space-y-4">
+            {isLoading ? <p className="text-text-4">{t('common.loading')}</p> : (rules as any[]).map((r: any) => (
               <div key={r.rule_key} className="flex items-center justify-between">
                 <div>
-                  <p className="text-sm font-medium">{r.rule_label_cn}</p>
-                  <p className="text-xs text-gray-400">{r.rule_label_en}</p>
+                  <p className="text-sm font-medium text-text-1">{r.rule_label_cn}</p>
+                  <p className="text-xs text-text-4">{r.rule_label_en}</p>
                 </div>
                 {r.editable ? (
                   <input
                     value={ruleValues[r.rule_key] ?? r.rule_value}
                     onChange={e => setRuleValues(prev => ({ ...prev, [r.rule_key]: e.target.value }))}
-                    className="w-24 border rounded-lg px-2 py-1 text-sm text-right"
+                    className="w-24 border border-border rounded-lg px-2 py-1 text-sm text-right bg-card text-text-1"
                   />
                 ) : (
-                  <span className="text-sm text-gray-500">{r.rule_value}</span>
+                  <span className="text-sm text-text-3">{r.rule_value}</span>
                 )}
               </div>
             ))}
             <div className="pt-2 flex justify-end">
               <button onClick={() => updateMut.mutate()} disabled={updateMut.isPending}
-                className="px-4 py-2 bg-black text-white rounded-lg text-sm disabled:opacity-50">
+                className="px-4 py-2 bg-accent text-white rounded-lg text-sm disabled:opacity-50 hover:bg-accent-hover">
                 {t('settings.save')}
               </button>
             </div>
@@ -161,19 +161,19 @@ export default function SettingsPage() {
       {activeTab === 'extraction_rules' && (
         <div className="max-w-2xl space-y-6">
           <div>
-            <h3 className="text-sm font-semibold mb-1">{t('settings.llm_constraints')}</h3>
-            <p className="text-xs text-gray-500 mb-3">{t('settings.llm_constraints_desc')}</p>
-            <div className="bg-white border rounded-lg divide-y">
+            <h3 className="text-sm font-semibold mb-1 text-text-1">{t('settings.llm_constraints')}</h3>
+            <p className="text-xs text-text-3 mb-3">{t('settings.llm_constraints_desc')}</p>
+            <div className="bg-card border border-border rounded-lg divide-y divide-border-subtle">
               {EXTRACTION_RULES.map(rule => {
                 const state = extractStates[rule.id] ?? { enabled: rule.default_enabled, value: rule.default_value }
                 return (
                   <div key={rule.id} className="p-4 flex items-start gap-4">
                     <div className="flex-1">
-                      <p className="text-sm font-medium">{rule.label_cn}</p>
-                      <p className="text-xs text-gray-400 mt-0.5">{rule.description_cn}</p>
+                      <p className="text-sm font-medium text-text-1">{rule.label_cn}</p>
+                      <p className="text-xs text-text-4 mt-0.5">{rule.description_cn}</p>
                       {rule.has_value && state.enabled && (
                         <div className="flex items-center gap-2 mt-2">
-                          <span className="text-xs text-gray-500">
+                          <span className="text-xs text-text-3">
                             {rule.id === 'min_confidence' ? t('settings.min_confidence') : t('settings.min_docs')}
                           </span>
                           <input
@@ -183,38 +183,38 @@ export default function SettingsPage() {
                             step={rule.id === 'min_confidence' ? 0.05 : 1}
                             value={state.value ?? rule.default_value}
                             onChange={e => updateExtractRule(rule.id, { value: Number(e.target.value) })}
-                            className="w-20 border rounded px-2 py-0.5 text-sm"
+                            className="w-20 border border-border rounded px-2 py-0.5 text-sm bg-card text-text-1"
                           />
                         </div>
                       )}
                     </div>
                     <button
                       onClick={() => updateExtractRule(rule.id, { enabled: !state.enabled })}
-                      className={`relative inline-flex h-5 w-9 flex-shrink-0 items-center rounded-full transition-colors ${state.enabled ? 'bg-black' : 'bg-gray-200'}`}>
+                      className={`relative inline-flex h-5 w-9 flex-shrink-0 items-center rounded-full transition-colors ${state.enabled ? 'bg-accent' : 'bg-border-subtle'}`}>
                       <span className={`inline-block h-4 w-4 transform rounded-full bg-white transition-transform ${state.enabled ? 'translate-x-[18px]' : 'translate-x-0.5'}`} />
                     </button>
                   </div>
                 )
               })}
             </div>
-            <p className="text-xs text-gray-400 mt-2">{t('settings.docs_hint')}</p>
+            <p className="text-xs text-text-4 mt-2">{t('settings.docs_hint')}</p>
           </div>
 
           <div>
-            <h3 className="text-sm font-semibold mb-1">{t('settings.quality_rules')}</h3>
-            <p className="text-xs text-gray-500 mb-3">{t('settings.quality_rules_desc')}</p>
-            <div className="bg-white border rounded-lg divide-y">
+            <h3 className="text-sm font-semibold mb-1 text-text-1">{t('settings.quality_rules')}</h3>
+            <p className="text-xs text-text-3 mb-3">{t('settings.quality_rules_desc')}</p>
+            <div className="bg-card border border-border rounded-lg divide-y divide-border-subtle">
               {VALIDATION_RULES.map(rule => {
                 const enabled = validationStates[rule.id] ?? true
                 return (
                   <div key={rule.id} className="p-4 flex items-start gap-4">
                     <div className="flex-1">
-                      <p className="text-sm font-medium">{rule.label_cn}</p>
-                      <p className="text-xs text-gray-400 mt-0.5">{rule.description_cn}</p>
+                      <p className="text-sm font-medium text-text-1">{rule.label_cn}</p>
+                      <p className="text-xs text-text-4 mt-0.5">{rule.description_cn}</p>
                     </div>
                     <button
                       onClick={() => toggleValidationRule(rule.id)}
-                      className={`relative inline-flex h-5 w-9 flex-shrink-0 items-center rounded-full transition-colors ${enabled ? 'bg-black' : 'bg-gray-200'}`}>
+                      className={`relative inline-flex h-5 w-9 flex-shrink-0 items-center rounded-full transition-colors ${enabled ? 'bg-accent' : 'bg-border-subtle'}`}>
                       <span className={`inline-block h-4 w-4 transform rounded-full bg-white transition-transform ${enabled ? 'translate-x-[18px]' : 'translate-x-0.5'}`} />
                     </button>
                   </div>
@@ -228,37 +228,37 @@ export default function SettingsPage() {
       {activeTab === 'users' && (
         <div className="max-w-2xl">
           <div className="flex items-center justify-between mb-4">
-            <p className="text-sm text-gray-500">{t('settings.users_desc')}</p>
+            <p className="text-sm text-text-3">{t('settings.users_desc')}</p>
             <button
               onClick={() => { setShowCreateUser(v => !v); setUserMsg('') }}
-              className="flex items-center gap-1.5 px-3 py-1.5 bg-black text-white rounded-lg text-sm">
+              className="flex items-center gap-1.5 px-3 py-1.5 bg-accent text-white rounded-lg text-sm hover:bg-accent-hover">
               <Plus size={14} /> {t('settings.new_user')}
             </button>
           </div>
 
           {userMsg && (
-            <p className={`text-xs mb-3 ${userMsg === t('settings.user_created') || userMsg === t('settings.user_updated') ? 'text-green-600' : 'text-red-500'}`}>{userMsg}</p>
+            <p className={`text-xs mb-3 ${userMsg === t('settings.user_created') || userMsg === t('settings.user_updated') ? 'text-success' : 'text-error'}`}>{userMsg}</p>
           )}
 
           {showCreateUser && (
-            <div className="bg-gray-50 border rounded-lg p-4 mb-4">
-              <h4 className="font-medium text-sm mb-3">{t('settings.create_user')}</h4>
+            <div className="bg-hover border border-border rounded-lg p-4 mb-4">
+              <h4 className="font-medium text-sm mb-3 text-text-1">{t('settings.create_user')}</h4>
               <form onSubmit={handleUserSubmit(d => createUserMut.mutate(d))} className="grid grid-cols-2 gap-3">
                 <input {...regUser('username', { required: true })} placeholder={t('settings.username_required')}
-                  className="border rounded-lg px-3 py-2 text-sm" />
+                  className="border border-border rounded-lg px-3 py-2 text-sm bg-card text-text-1" />
                 <input {...regUser('email')} placeholder={t('settings.email_optional')} type="email"
-                  className="border rounded-lg px-3 py-2 text-sm" />
+                  className="border border-border rounded-lg px-3 py-2 text-sm bg-card text-text-1" />
                 <input {...regUser('password', { required: true })} placeholder={t('settings.password_required')} type="password"
-                  className="border rounded-lg px-3 py-2 text-sm" />
-                <select {...regUser('role')} className="border rounded-lg px-3 py-2 text-sm">
+                  className="border border-border rounded-lg px-3 py-2 text-sm bg-card text-text-1" />
+                <select {...regUser('role')} className="border border-border rounded-lg px-3 py-2 text-sm bg-card text-text-1">
                   <option value="user">{t('settings.role_user')}</option>
                   <option value="admin">{t('settings.role_admin')}</option>
                 </select>
                 <div className="col-span-2 flex gap-2 justify-end">
                   <button type="button" onClick={() => setShowCreateUser(false)}
-                    className="px-3 py-1.5 border rounded-lg text-sm">{t('common.cancel')}</button>
+                    className="px-3 py-1.5 border border-border rounded-lg text-sm text-text-2 hover:bg-hover">{t('common.cancel')}</button>
                   <button type="submit" disabled={createUserMut.isPending}
-                    className="px-3 py-1.5 bg-black text-white rounded-lg text-sm disabled:opacity-50">
+                    className="px-3 py-1.5 bg-accent text-white rounded-lg text-sm disabled:opacity-50 hover:bg-accent-hover">
                     {createUserMut.isPending ? t('settings.creating') : t('settings.confirm_create')}
                   </button>
                 </div>
@@ -266,21 +266,21 @@ export default function SettingsPage() {
             </div>
           )}
 
-          <div className="bg-white border rounded-lg overflow-hidden">
+          <div className="bg-card border border-border rounded-lg overflow-hidden">
             {usersLoading ? (
-              <p className="text-center text-gray-400 py-6 text-sm">{t('common.loading')}</p>
+              <p className="text-center text-text-4 py-6 text-sm">{t('common.loading')}</p>
             ) : (
               <table className="w-full text-sm">
-                <thead className="bg-gray-50 border-b">
+                <thead className="bg-hover border-b border-border">
                   <tr>
                     {[t('settings.col_username'), t('settings.col_email'), t('settings.col_role'), t('settings.col_created'), t('settings.col_actions')].map(h => (
-                      <th key={h} className="px-4 py-3 text-left text-xs font-medium text-gray-500">{h}</th>
+                      <th key={h} className="px-4 py-3 text-left text-xs font-medium text-text-3">{h}</th>
                     ))}
                   </tr>
                 </thead>
                 <tbody>
                   {(users as any[]).map((u: any) => editingUserId === u.id ? (
-                    <tr key={u.id} className="border-b bg-gray-50">
+                    <tr key={u.id} className="border-b border-border bg-hover">
                       <td colSpan={5} className="px-4 py-3">
                         <form onSubmit={handleEditSubmit(d => {
                           const payload: any = { username: d.username, email: d.email, role: d.role }
@@ -288,34 +288,34 @@ export default function SettingsPage() {
                           updateUserMut.mutate({ id: u.id, data: payload })
                         })} className="grid grid-cols-4 gap-2 items-end">
                           <div>
-                            <label className="block text-xs text-gray-500 mb-1">{t('settings.col_username')}</label>
+                            <label className="block text-xs text-text-3 mb-1">{t('settings.col_username')}</label>
                             <input {...regEdit('username', { required: true })}
-                              className="w-full border rounded px-2 py-1.5 text-sm" />
+                              className="w-full border border-border rounded px-2 py-1.5 text-sm bg-card text-text-1" />
                           </div>
                           <div>
-                            <label className="block text-xs text-gray-500 mb-1">{t('settings.col_email')}</label>
+                            <label className="block text-xs text-text-3 mb-1">{t('settings.col_email')}</label>
                             <input {...regEdit('email')} type="email"
-                              className="w-full border rounded px-2 py-1.5 text-sm" />
+                              className="w-full border border-border rounded px-2 py-1.5 text-sm bg-card text-text-1" />
                           </div>
                           <div>
-                            <label className="block text-xs text-gray-500 mb-1">{t('settings.new_password_label')}</label>
+                            <label className="block text-xs text-text-3 mb-1">{t('settings.new_password_label')}</label>
                             <input {...regEdit('password')} type="password" placeholder={t('settings.password_placeholder')}
-                              className="w-full border rounded px-2 py-1.5 text-sm" />
+                              className="w-full border border-border rounded px-2 py-1.5 text-sm bg-card text-text-1" />
                           </div>
                           <div>
-                            <label className="block text-xs text-gray-500 mb-1">{t('settings.col_role')}</label>
-                            <select {...regEdit('role')} className="w-full border rounded px-2 py-1.5 text-sm">
+                            <label className="block text-xs text-text-3 mb-1">{t('settings.col_role')}</label>
+                            <select {...regEdit('role')} className="w-full border border-border rounded px-2 py-1.5 text-sm bg-card text-text-1">
                               <option value="user">{t('settings.role_user')}</option>
                               <option value="admin">{t('settings.role_admin')}</option>
                             </select>
                           </div>
                           <div className="col-span-4 flex justify-end gap-2 mt-1">
                             <button type="button" onClick={() => setEditingUserId(null)}
-                              className="flex items-center gap-1 px-3 py-1.5 border rounded text-sm text-gray-600">
+                              className="flex items-center gap-1 px-3 py-1.5 border border-border rounded text-sm text-text-2 hover:bg-hover">
                               <X size={13} /> {t('common.cancel')}
                             </button>
                             <button type="submit" disabled={updateUserMut.isPending}
-                              className="flex items-center gap-1 px-3 py-1.5 bg-black text-white rounded text-sm disabled:opacity-50">
+                              className="flex items-center gap-1 px-3 py-1.5 bg-accent text-white rounded text-sm disabled:opacity-50 hover:bg-accent-hover">
                               <Check size={13} /> {t('common.save')}
                             </button>
                           </div>
@@ -323,26 +323,26 @@ export default function SettingsPage() {
                       </td>
                     </tr>
                   ) : (
-                    <tr key={u.id} className="border-b last:border-0">
-                      <td className="px-4 py-3 font-medium">{u.username}</td>
-                      <td className="px-4 py-3 text-gray-500">{u.email || '—'}</td>
+                    <tr key={u.id} className="border-b border-border last:border-0 hover:bg-hover">
+                      <td className="px-4 py-3 font-medium text-text-1">{u.username}</td>
+                      <td className="px-4 py-3 text-text-3">{u.email || '—'}</td>
                       <td className="px-4 py-3">
-                        <span className={`text-xs px-2 py-0.5 rounded-full ${u.role === 'admin' ? 'bg-black text-white' : 'bg-gray-100 text-gray-600'}`}>
+                        <span className={`text-xs px-2 py-0.5 rounded-full ${u.role === 'admin' ? 'bg-accent text-white' : 'bg-border-subtle text-text-2'}`}>
                           {u.role === 'admin' ? t('settings.role_admin') : t('settings.role_user')}
                         </span>
                       </td>
-                      <td className="px-4 py-3 text-gray-500">
+                      <td className="px-4 py-3 text-text-3">
                         {u.created_at ? new Date(u.created_at).toLocaleDateString(i18n.language === 'zh' ? 'zh-CN' : 'en-US') : '—'}
                       </td>
                       <td className="px-4 py-3">
                         <div className="flex items-center gap-2">
                           <button onClick={() => startEditUser(u)}
-                            className="text-gray-500 hover:text-black">
+                            className="text-text-3 hover:text-text-1">
                             <Pencil size={14} />
                           </button>
                           <button onClick={() => {
                             if (confirm(t('settings.confirm_delete_user', { name: u.username }))) deleteUserMut.mutate(u.id)
-                          }} className="text-red-500 hover:text-red-700">
+                          }} className="text-error hover:opacity-70">
                             <Trash2 size={14} />
                           </button>
                         </div>

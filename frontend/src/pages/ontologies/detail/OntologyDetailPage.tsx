@@ -28,12 +28,12 @@ class GraphErrorBoundary extends React.Component<
   render() {
     if (this.state.hasError) {
       return (
-        <div className="bg-red-50 border border-red-200 rounded-lg p-8 text-center">
-          <p className="text-red-600 font-medium mb-2">{this.props.fallbackLabel || '图表加载失败'}</p>
-          <p className="text-red-400 text-sm font-mono">{this.state.error}</p>
+        <div className="bg-error-light border border-error/20 rounded-lg p-8 text-center">
+          <p className="text-error font-medium mb-2">{this.props.fallbackLabel || '图表加载失败'}</p>
+          <p className="text-error/70 text-sm font-mono">{this.state.error}</p>
           <button
             onClick={() => this.setState({ hasError: false, error: '' })}
-            className="mt-4 px-3 py-1.5 text-sm border border-red-300 text-red-500 rounded-lg hover:bg-red-100">
+            className="mt-4 px-3 py-1.5 text-sm border border-error/30 text-error rounded-lg hover:bg-error-light">
             重试
           </button>
         </div>
@@ -57,8 +57,8 @@ export default function OntologyDetailPage() {
     enabled: !!id,
   })
 
-  if (isLoading) return <div className="p-6 text-gray-400">{t('common.loading')}</div>
-  if (!ontology) return <div className="p-6 text-red-500">Ontology not found</div>
+  if (isLoading) return <div className="p-6 text-text-4">{t('common.loading')}</div>
+  if (!ontology) return <div className="p-6 text-error">Ontology not found</div>
 
   const tabs: { key: Tab; label: string }[] = [
     { key: 'files', label: t('ontology.tabs.files') },
@@ -72,10 +72,10 @@ export default function OntologyDetailPage() {
   return (
     <div>
       <div className="flex items-center gap-4 mb-6">
-        <button onClick={() => navigate('/ontologies')} className="text-gray-500 hover:text-black text-sm">{t('ontology.back')}</button>
+        <button onClick={() => navigate('/ontologies')} className="text-text-3 hover:text-text-1 text-sm">{t('ontology.back')}</button>
         <h2 className="text-xl font-semibold">{ontology.name}</h2>
         <StatusBadge status={ontology.status} />
-        <span className="text-gray-400 text-sm">{ontology.domain} · {ontology.version}</span>
+        <span className="text-text-4 text-sm">{ontology.domain} · {ontology.version}</span>
       </div>
 
       <div className="border-b mb-6">
@@ -85,8 +85,8 @@ export default function OntologyDetailPage() {
               onClick={() => setActiveTab(tab.key)}
               className={`px-4 py-2 text-sm font-medium border-b-2 transition-colors ${
                 activeTab === tab.key
-                  ? 'border-black text-black'
-                  : 'border-transparent text-gray-500 hover:text-gray-700'
+                  ? 'border-accent text-text-1'
+                  : 'border-transparent text-text-3 hover:text-text-2'
               }`}>
               {tab.label}
             </button>
@@ -99,7 +99,7 @@ export default function OntologyDetailPage() {
         {activeTab === 'extract' && <InfoTab ontology={ontology} />}
         {activeTab === 'graph' && (
           <GraphErrorBoundary fallbackLabel="知识图谱渲染失败">
-            <Suspense fallback={<div className="text-gray-400 py-8 text-center">{t('common.loading')}</div>}>
+            <Suspense fallback={<div className="text-text-4 py-8 text-center">{t('common.loading')}</div>}>
               <GraphTab ontologyId={id!} />
             </Suspense>
           </GraphErrorBoundary>

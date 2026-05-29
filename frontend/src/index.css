@@ -5,3 +5,33 @@
 * { box-sizing: border-box; }
 body { margin: 0; font-family: system-ui, sans-serif; }
 #root { min-height: 100vh; }
+
+:root {
+  --bg-page: #f8f8f6;
+  --bg-card: #ffffff;
+  --bg-sidebar: #ffffff;
+  --bg-nav-active: #002FA7;
+  --bg-hover: #f5f5f3;
+  --border-color: #e5e5e3;
+  --border-subtle: #efefed;
+  --text-1: #0a0a0b;
+  --text-2: #3a3a3c;
+  --text-3: #6b6b6e;
+  --text-4: #9e9e9f;
+  --text-nav: #6b6b6e;
+  --text-nav-active: #ffffff;
+  --text-sidebar-brand: #0a0a0b;
+  --accent: #002FA7;
+  --accent-light: #edf1fa;
+  --accent-hover: #00207a;
+  --success: #16a34a;
+  --success-light: #f0fdf4;
+  --warning: #d97706;
+  --warning-light: #fffbeb;
+  --error: #dc2626;
+  --error-light: #fef2f2;
+  --stat-border-blue: #c7d2fe;
+  --stat-border-green: #bbf7d0;
+  --stat-border-yellow: #fde68a;
+  --stat-border-purple: #ddd6fe;
+}

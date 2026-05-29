@@ -25,33 +25,33 @@ export default function RegisterPage() {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-50">
-      <div className="w-full max-w-sm bg-white rounded-lg shadow p-8">
-        <h1 className="text-2xl font-semibold mb-6">{t('auth.register')}</h1>
+    <div className="min-h-screen flex items-center justify-center bg-page">
+      <div className="w-full max-w-sm bg-card rounded-lg shadow border border-border p-8">
+        <h1 className="text-2xl font-semibold mb-6 text-text-1">{t('auth.register')}</h1>
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
           <div>
-            <label className="block text-sm font-medium mb-1">{t('auth.username')}</label>
+            <label className="block text-sm font-medium mb-1 text-text-2">{t('auth.username')}</label>
             <input {...register('username', { required: true })}
-              className="w-full border rounded-lg px-3 py-2 text-sm" />
+              className="w-full border border-border rounded-lg px-3 py-2 text-sm bg-card text-text-1" />
           </div>
           <div>
-            <label className="block text-sm font-medium mb-1">{t('auth.email')}</label>
+            <label className="block text-sm font-medium mb-1 text-text-2">{t('auth.email')}</label>
             <input {...register('email', { required: true })} type="email"
-              className="w-full border rounded-lg px-3 py-2 text-sm" />
+              className="w-full border border-border rounded-lg px-3 py-2 text-sm bg-card text-text-1" />
           </div>
           <div>
-            <label className="block text-sm font-medium mb-1">{t('auth.password')}</label>
+            <label className="block text-sm font-medium mb-1 text-text-2">{t('auth.password')}</label>
             <input {...register('password', { required: true })} type="password"
-              className="w-full border rounded-lg px-3 py-2 text-sm" />
+              className="w-full border border-border rounded-lg px-3 py-2 text-sm bg-card text-text-1" />
           </div>
-          {error && <p className="text-red-500 text-sm">{error}</p>}
+          {error && <p className="text-error text-sm">{error}</p>}
           <button type="submit" disabled={loading}
-            className="w-full bg-black text-white rounded-lg py-2 text-sm disabled:opacity-50">
+            className="w-full bg-accent text-white rounded-lg py-2 text-sm disabled:opacity-50 hover:bg-accent-hover">
             {loading ? t('common.loading') : t('auth.register')}
           </button>
         </form>
-        <p className="mt-4 text-sm text-center text-gray-500">
-          {t('auth.have_account')} <Link to="/login" className="text-black underline">{t('auth.login')}</Link>
+        <p className="mt-4 text-sm text-center text-text-3">
+          {t('auth.have_account')} <Link to="/login" className="text-accent underline">{t('auth.login')}</Link>
         </p>
       </div>
     </div>

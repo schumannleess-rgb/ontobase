@@ -7,10 +7,18 @@ def extract_ontology(text: str, prompt_content: str, model_config: dict, model_n
     api_key = model_config.get("api_key", "")
     api_base = model_config.get("api_base")
 
-    messages = [
-        {"role": "system", "content": prompt_content},
-        {"role": "user", "content": f"请从以下文档中提取本体信息，以JSON格式返回：\n\n{text}"},
-    ]
+    # If prompt contains {document} placeholder, inject text there directly
+    if "{document}" in prompt_content:
+        system_msg = prompt_content.replace("{document}", text)
+        messages = [
+            {"role": "system", "content": system_msg},
+            {"role": "user", "content": "请按照系统指令完成本体提取，返回JSON。"},
+        ]
+    else:
+        messages = [
+            {"role": "system", "content": prompt_content},
+            {"role": "user", "content": f"请从以下文档中提取本体信息，以JSON格式返回：\n\n{text}"},
+        ]
 
     for attempt in range(retry_count):
         try:
