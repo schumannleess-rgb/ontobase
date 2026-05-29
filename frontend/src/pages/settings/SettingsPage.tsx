@@ -35,7 +35,7 @@ export default function SettingsPage() {
   const { data: rules = [], isLoading } = useQuery({
     queryKey: ['settings-rules'],
     queryFn: async () => {
-      const data = await settingsApi.getRules() as any[]
+      const data = await settingsApi.getRules() as unknown as any[]
       const vals: Record<string, string> = {}
       data.forEach((r: any) => { vals[r.rule_key] = r.rule_value })
       setRuleValues(vals)

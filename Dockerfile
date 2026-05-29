@@ -36,6 +36,6 @@ RUN chmod +x /app/start.sh
 # Uploads directory
 RUN mkdir -p /app/uploads
 
-EXPOSE 8000
+EXPOSE 7860
 
 CMD ["/app/start.sh"]

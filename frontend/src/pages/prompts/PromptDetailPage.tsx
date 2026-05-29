@@ -66,7 +66,7 @@ export default function PromptDetailPage() {
     setGenerating(true)
     setGenerateMsg('')
     try {
-      const templates = (await promptApi.getTemplates()) as { name: string; domain: string; content: string }[]
+      const templates = (await promptApi.getTemplates()) as unknown as { name: string; domain: string; content: string }[]
       // Pick the best-matching builtin template for the selected domain
       const preferredName = DOMAIN_TEMPLATE_MAP[domain]
       const match = preferredName

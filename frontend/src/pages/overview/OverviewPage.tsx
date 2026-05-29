@@ -69,7 +69,7 @@ export default function OverviewPage() {
               <p className="text-sm text-text-3 uppercase tracking-wide font-medium">{label}</p>
               <span className="text-xl">{icon}</span>
             </div>
-            <p className="text-4xl font-bold text-text-1">{data?.[key as keyof Stats] ?? 0}</p>
+            <p className="text-4xl font-bold text-text-1">{String(data?.[key as keyof Stats] ?? 0)}</p>
           </div>
         ))}
       </div>

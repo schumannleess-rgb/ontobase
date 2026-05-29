@@ -1,3 +1,12 @@
+---
+title: OntoBase
+emoji: 🧠
+colorFrom: blue
+colorTo: purple
+sdk: docker
+pinned: false
+---
+
 # OntoBase
 
 **[中文文档](./README_zh.md)**
